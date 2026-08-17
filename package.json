@@ -1,0 +1,24 @@
+{
+  "name": "finalproject_pweb",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/BraynellRijo/FinalProject_Pweb#readme",
+  "bugs": {
+    "url": "https://github.com/BraynellRijo/FinalProject_Pweb/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BraynellRijo/FinalProject_Pweb.git"
+  },
+  "license": "ISC",
+  "author": "seccion4_finalProject",
+  "type": "commonjs",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "mongoose": "^9.9.3"
+  }
+}
