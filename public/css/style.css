@@ -1,8 +1,5 @@
-/* 
-   Variables de diseño (design tokens)
-   Paleta neutro-tropical: fondos crema/blancos con acentos de verde hoja,
-   coral, tierra y marino. Todas las unidades de color y forma parten de aquí.
-   */
+
+/*Variables de diseño*/
 :root {
   --bg: #FAF8F2;
   --surface: #FFFFFF;
@@ -25,14 +22,12 @@
   --radius-sm: 6px;
 }
 
-/* Reseteo básico: todos los elementos heredan box-sizing y eliminan márgenes/paddings por defecto */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-/* Estilos base de la página: tipografía, fondo y color de texto global */
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background: var(--bg);
