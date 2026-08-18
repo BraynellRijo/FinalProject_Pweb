@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Metadatos básicos: codificación, viewport responsive y descripción para SEO -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Biblioteca personal: gestiona tu colección de libros.">
+  <title>Biblioteca Personal</title>
+
+  <!-- Tipografía Inter y librería de iconos Material Icons, cargadas por CDN -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <!-- Hoja de estilos local; el ?v=4 fuerza al navegador a recargarla (evita caché) -->
+  <link rel="stylesheet" href="../css/style.css?v=4">
+</head>
+<body>
+  <div class="page">
+
+    <!-- Encabezado de la página: título principal y breve descripción del propósito -->
+    <header class="page-header">
+      <div class="header-title">
+        <span class="header-icon material-icons" aria-hidden="true">menu_book</span>
+        <h1>Biblioteca Personal</h1>
+      </div>
+      <p>Organiza tu colección de libros, consulta su estado de lectura y accede rápidamente a cada título de tu biblioteca.</p>
+    </header>
+
+    <main class="page-main">
+      <!-- Barra de herramientas: filtros de búsqueda/género/estado y botón de acción principal -->
+      <section class="toolbar" aria-label="Filtros y acciones">
+        <div class="toolbar-filters">
+          <!-- Campo de búsqueda de texto libre (filtra por título o autor) -->
+          <div class="search-field">
+            <span class="material-icons" aria-hidden="true">search</span>
+            <input type="search" id="input-busqueda" placeholder="Buscar por título o autor..." aria-label="Buscar por título o autor">
+          </div>
+
+          <!-- Filtro por género; las opciones se rellenan dinámicamente en app.js según los libros cargados -->
+          <div class="field">
+            <label for="select-genero">Género</label>
+            <select id="select-genero">
+              <option value="">Todos los géneros</option>
+            </select>
+          </div>
+
+          <!-- Filtro por estado de lectura, con valores fijos predefinidos -->
+          <div class="field">
+            <label for="select-estado">Estado</label>
+            <select id="select-estado">
+              <option value="">Todos los estados</option>
+              <option value="Pendiente">Pendiente</option>
+              <option value="Leyendo">Leyendo</option>
+              <option value="Leído">Leído</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Botón principal: redirige a la vista de creación (crear-libro.html) -->
+        <button id="btn-agregar" class="btn btn-primary" type="button">
+          <span class="material-icons" aria-hidden="true">add</span>
+          Agregar nuevo libro
+        </button>
+      </section>
+
+      <!-- Tarjeta que contiene la tabla del listado de libros -->
+      <section class="table-card" aria-label="Listado de libros">
+        <!-- Overlay de carga (spinner) visible mientras se obtienen los datos -->
+        <div id="loading-overlay" class="loading-overlay" hidden>
+          <div class="spinner" role="status" aria-live="polite"></div>
+          <p>Cargando libros...</p>
+        </div>
+
+        <div class="table-wrapper">
+          <!-- Tabla principal del CRUD; el cuerpo (tbody) se puebla desde app.js -->
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Título</th>
+                <th>Autor</th>
+                <th>Género</th>
+                <th>Estado de lectura</th>
+                <th>Calificación</th>
+                <th class="col-acciones">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-libros">
+              <tr>
+                <td colspan="6" class="table-empty">No hay libros para mostrar.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal de confirmación de eliminación; oculto por defecto (atributo hidden) -->
+  <div id="modal-eliminar" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <!-- Icono decorativo que refuerza el mensaje de advertencia -->
+      <div class="modal-icon" aria-hidden="true">
+        <span class="material-icons">delete_outline</span>
+      </div>
+      <h2 id="modal-titulo" class="modal-titulo">Eliminar libro</h2>
+      <p class="modal-texto">¿Estás seguro de que deseas eliminar este libro?</p>
+      <!-- Acciones del modal: cancelar cierra el diálogo; confirmar ejecuta el borrado -->
+      <div class="modal-acciones">
+        <button id="btn-cancelar" class="btn btn-secondary" type="button">Cancelar</button>
+        <button id="btn-confirmar" class="btn btn-danger" type="button">
+          <span class="material-icons" aria-hidden="true">check</span>
+          Confirmar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor de notificaciones temporales (toasts); los mensajes se insertan desde app.js -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Lógica de la vista: estado, renderizado, filtros, modal y notificaciones -->
+  <script src="../js/app.js"></script>
+</body>
+</html>

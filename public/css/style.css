@@ -1,0 +1,575 @@
+/* 
+   Variables de diseño (design tokens)
+   Paleta neutro-tropical: fondos crema/blancos con acentos de verde hoja,
+   coral, tierra y marino. Todas las unidades de color y forma parten de aquí.
+   */
+:root {
+  --bg: #FAF8F2;
+  --surface: #FFFFFF;
+  --border: #E8E2D6;
+  --text: #2B2A26;
+  --text-muted: #7A7466;
+  --leaf: #2D6A4F;
+  --leaf-dark: #245A42;
+  --leaf-soft: #E6F0EA;
+  --coral: #E76F51;
+  --coral-dark: #D05A3D;
+  --coral-soft: #FBEDE8;
+  --sand: #C9BBA8;
+  --ocean: #3A6B8A;
+  --ocean-soft: #E9F1F6;
+  --danger: #C4482F;
+  --shadow-sm: 0 1px 2px rgba(43, 42, 38, 0.06);
+  --shadow-md: 0 6px 18px rgba(43, 42, 38, 0.1);
+  --radius: 8px;
+  --radius-sm: 6px;
+}
+
+/* Reseteo básico: todos los elementos heredan box-sizing y eliminan márgenes/paddings por defecto */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Estilos base de la página: tipografía, fondo y color de texto global */
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Contenedor principal: centra y limita el ancho del contenido */
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+}
+
+/*  Header  */
+/* Encabezado de la página: título con icono y párrafo descriptivo */
+.page-header {
+  margin-bottom: 28px;
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-icon {
+  font-size: 30px;
+  color: var(--leaf);
+}
+
+.page-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.page-header p {
+  margin-top: 8px;
+  max-width: 640px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+/*  Toolbar  */
+/* Barra de herramientas: dispone los filtros a la izquierda y el botón "Agregar" a la derecha */
+.toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.toolbar-filters {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Campo de búsqueda: contenedor relativo que permite solapar el icono dentro del input */
+.search-field {
+  position: relative;
+  display: inline-block;
+}
+
+/* Icono de búsqueda: posicionado de forma absoluta al costado derecho del campo */
+.search-field .material-icons {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+/* Input de búsqueda: el padding derecho reserva espacio para que el texto no choque con el icono */
+.search-field input {
+  width: 280px;
+  padding: 10px 46px 10px 14px;
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+}
+
+/* Grupo etiqueta + control: apila verticalmente la etiqueta sobre el selector */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+input[type="search"],
+select {
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input[type="search"]::placeholder {
+  color: var(--text-muted);
+}
+
+input[type="search"]:focus,
+select:focus {
+  border-color: var(--leaf);
+  box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.15);
+}
+
+select {
+  min-width: 160px;
+  cursor: pointer;
+}
+
+/*  Botones  */
+/* Base de botones: flex alineado para acomodar icono + texto, con transición suave */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.05s, box-shadow 0.15s;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn .material-icons {
+  font-size: 20px;
+}
+
+.btn-primary {
+  background: var(--leaf);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--leaf-dark);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--leaf-soft);
+}
+
+.btn-danger {
+  background: var(--coral);
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background: var(--coral-dark);
+}
+
+/*  Tabla  */
+/* Tarjeta contenedora de la tabla; relativo para anclar el overlay de carga */
+.table-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  position: relative;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table thead th {
+  text-align: left;
+  padding: 14px 18px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  background: #FCFBF7;
+  white-space: nowrap;
+}
+
+.table tbody td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr {
+  transition: background 0.12s;
+}
+
+.table tbody tr:hover {
+  background: #FBF9F3;
+}
+
+.table .col-acciones {
+  width: 140px;
+  text-align: right;
+}
+
+.row-acciones {
+  display: inline-flex;
+  gap: 2px;
+}
+
+/* Botones de iconos de acción (Ver, Editar, Eliminar): circulares, sin texto, con hover por color */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.icon-btn .material-icons {
+  font-size: 20px;
+}
+
+.icon-btn-ver:hover {
+  background: var(--ocean-soft);
+  color: var(--ocean);
+}
+
+.icon-btn-editar:hover {
+  background: var(--leaf-soft);
+  color: var(--leaf);
+}
+
+.icon-btn-eliminar:hover {
+  background: var(--coral-soft);
+  color: var(--coral-dark);
+}
+
+/* Estado badge */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-pendiente {
+  background: #F5F0E6;
+  color: #8B7355;
+}
+
+.badge-leyendo {
+  background: var(--ocean-soft);
+  color: var(--ocean);
+}
+
+.badge-leido {
+  background: var(--leaf-soft);
+  color: var(--leaf);
+}
+
+/* Calificación */
+.calificacion {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.calificacion .material-icons {
+  font-size: 16px;
+  color: var(--coral);
+  vertical-align: -3px;
+}
+
+.calificacion-vacia {
+  color: var(--border);
+}
+
+.table-empty {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 48px 18px;
+  font-size: 14px;
+}
+
+.table-empty .material-icons {
+  display: block;
+  font-size: 40px;
+  color: var(--border);
+  margin-bottom: 8px;
+}
+
+/*  Loading overlay  */
+/* Overlay semi-transparente que cubre la tabla mientras llegan los datos */
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(250, 248, 242, 0.82);
+  z-index: 10;
+  border-radius: var(--radius);
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--leaf-soft);
+  border-top-color: var(--leaf);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/*  Modal  */
+/* Fondo oscurecido a pantalla completa que envuelve al diálogo y captura los clics de fuera */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(43, 42, 38, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 24px;
+  animation: fadeIn 0.15s ease;
+}
+
+.modal {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  max-width: 400px;
+  width: 100%;
+  padding: 28px;
+  text-align: center;
+  animation: modalPop 0.18s ease;
+}
+
+.modal-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--coral-soft);
+  color: var(--coral-dark);
+  border-radius: 50%;
+}
+
+.modal-icon .material-icons {
+  font-size: 30px;
+}
+
+.modal-titulo {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.modal-texto {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.modal-acciones {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.modal-acciones .btn {
+  min-width: 110px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.96) translateY(6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/*  Toasts  */
+/* Contenedor fijo en la esquina superior derecha que apila las notificaciones */
+.toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 200;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  padding: 12px 16px;
+  font-size: 14px;
+  max-width: 340px;
+  animation: toastIn 0.2s ease;
+}
+
+.toast .material-icons {
+  font-size: 20px;
+}
+
+.toast-success {
+  border-left-color: var(--leaf);
+}
+
+.toast-success .material-icons {
+  color: var(--leaf);
+}
+
+.toast-error {
+  border-left-color: var(--coral);
+}
+
+.toast-error .material-icons {
+  color: var(--coral);
+}
+
+.toast-info {
+  border-left-color: var(--ocean);
+}
+
+.toast-info .material-icons {
+  color: var(--ocean);
+}
+
+.toast-ocultando {
+  opacity: 0;
+  transform: translateX(10px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/*  Responsive  */
+/* En pantallas estrechas los filtros y botones se apilan en una sola columna */
+@media (max-width: 720px) {
+  .page {
+    padding: 24px 16px 48px;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .toolbar-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-field input,
+  select {
+    width: 100%;
+  }
+
+  .btn-agregar {
+    width: 100%;
+  }
+
+  .page-header h1 {
+    font-size: 24px;
+  }
+}
